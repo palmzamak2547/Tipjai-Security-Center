@@ -12,10 +12,11 @@ actions and literal command/API examples intact when adding translations.
 The registered locales are English (`en`), Turkish (`tr`), Spanish (`es`), French
 (`fr`), Indonesian (`id`), Brazilian Portuguese (`pt-BR`), Simplified Chinese
 (`zh-CN`), Traditional Chinese (Taiwan, `zh-TW`), Vietnamese (`vi`) and German
-(`de`). The Preferences language control renders
-`LOCALES` directly. A saved
-`artex.locale` browser preference takes priority over browser language detection;
-otherwise an exact language tag, then its base language, is matched. Chinese tags
+(`de`). The language menu in Preferences lists the entries in `LOCALES`.
+
+Tipjai Security Center uses the language you saved in this browser. If you
+haven't chosen one, it checks each preferred browser language for an exact
+match first, then tries its base language. Chinese tags
 with the Traditional script or the Taiwan, Hong Kong or Macao locale use
 `zh-TW`; the other Chinese tags use `zh-CN`. Static export
 and unsupported languages retain the English default. Switching language saves

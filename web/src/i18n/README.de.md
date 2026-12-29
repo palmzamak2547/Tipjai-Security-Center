@@ -17,8 +17,9 @@ vereinfachtes Chinesisch (`zh-CN`), traditionelles Chinesisch (Taiwan, `zh-TW`)
 und Vietnamesisch (`vi`) zur Verfügung. Die Sprachauswahl in den Einstellungen
 übernimmt die Einträge direkt aus `LOCALES`.
 
-Eine im Browser unter `artex.locale` gespeicherte Auswahl hat Vorrang.
-Andernfalls prüft die Anwendung für jede bevorzugte Browsersprache zuerst
+Tipjai Security Center verwendet die Sprache, die du in diesem Browser
+gespeichert hast. Hast du noch keine Sprache gewählt, prüft die Anwendung
+für jede bevorzugte Browsersprache zuerst
 das vollständige Sprachkürzel und dann die Grundsprache. Für `zh-Hant`,
 `zh-TW`, `zh-HK` und `zh-MO` sowie deren Varianten (etwa `zh-Hant-HK`)
 verwendet sie das Wörterbuch `zh-TW`, für alle anderen chinesischen
