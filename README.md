@@ -61,8 +61,8 @@ Project name, visual identity and documentation updated on 29 December 2026.
 
 ### Open source license
 
-This project is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**; see the
-[LICENSE](LICENSE) file for the full terms.
+Tipjai Security Center is licensed under the **GNU Affero General Public License v3.0
+(AGPL-3.0)**. See [LICENSE](LICENSE) for the full terms.
 
 Anyone may use, modify and distribute this project, but **derivative works must also be open-sourced
 under AGPL-3.0**; in particular, **if you modify this project and provide it to users over a

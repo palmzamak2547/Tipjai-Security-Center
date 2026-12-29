@@ -61,4 +61,4 @@
 
 ## ใบอนุญาตและข้อจำกัดความรับผิด
 
-โครงการนี้เผยแพร่ภายใต้ [GNU Affero General Public License v3.0](LICENSE) โดยไม่มีการรับประกัน โปรดอ่าน[เงื่อนไขการใช้งานและข้อจำกัดความรับผิดฉบับเต็ม](README.md#license-and-disclaimer) ก่อนใช้งาน
+Tipjai Security Center เผยแพร่ภายใต้ [GNU Affero General Public License v3.0](LICENSE) โดยไม่มีการรับประกัน โปรดอ่าน[เงื่อนไขการใช้งานและข้อจำกัดความรับผิดฉบับเต็ม](README.md#license-and-disclaimer) ก่อนใช้งาน
