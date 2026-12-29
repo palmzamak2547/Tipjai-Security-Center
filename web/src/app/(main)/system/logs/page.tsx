@@ -221,9 +221,9 @@ export default function LogsPage() {
             {t("Clear")}
           </Button>
           <span className="ms-auto text-xs text-muted-foreground">
-            {t("{count} lines", { count: counts.total })} ·{" "}
+            {t("{count} lines", { count: counts.total })}{" "}
             <span className="text-amber-600 dark:text-amber-400">{t("{count} warnings", { count: counts.warn })}</span>{" "}
-            · <span className="text-red-600 dark:text-red-400">{t("{count} errors", { count: counts.error })}</span>
+            <span className="text-red-600 dark:text-red-400">{t("{count} errors", { count: counts.error })}</span>
           </span>
         </div>
 

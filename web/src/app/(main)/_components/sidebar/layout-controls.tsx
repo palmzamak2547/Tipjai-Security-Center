@@ -172,10 +172,10 @@ export function LayoutControls({
                 <SelectTrigger id={`${id}-language`} size="sm" className="w-full text-xs">
                   <SelectValue placeholder={t("Language")} />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent position="popper" align="start" collisionPadding={8} className="animate-none!">
                   <SelectGroup>
                     {LOCALES.map((l) => (
-                      <SelectItem key={l.code} className="text-xs" value={l.code}>
+                      <SelectItem key={l.code} className="min-h-8 text-sm" value={l.code} lang={l.code}>
                         {l.label}
                       </SelectItem>
                     ))}
@@ -219,10 +219,10 @@ export function LayoutControls({
                 <SelectTrigger id={`${id}-font`} size="sm" className="w-full text-xs">
                   <SelectValue placeholder={t("Select font")} />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent position="popper" align="start" collisionPadding={8} className="animate-none!">
                   <SelectGroup>
                     {fontOptions.map((font) => (
-                      <SelectItem key={font.key} className="text-xs" value={font.key}>
+                      <SelectItem key={font.key} className="min-h-8 text-sm" value={font.key}>
                         {font.label}
                       </SelectItem>
                     ))}

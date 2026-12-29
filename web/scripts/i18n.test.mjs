@@ -242,6 +242,46 @@ test("Spanish browser tags, fallback languages and blocked storage", async () =>
   assert.equal((await load({ languages: [], language: "es-ES" })).api.locale, "en");
 });
 
+test("Thai selection persists and loads translated dashboard labels", async () => {
+  const state = await load();
+  assert.equal(state.api.LOCALES.find((l) => l.code === "th")?.label, "ไทย");
+  state.api.setLocale("th");
+  assert.deepEqual(state.writes, [["artex.locale", "th"]]);
+  assert.equal(state.reloads(), 1);
+
+  const { api, document } = await load({ saved: "th", languages: ["en-US"] });
+  assert.equal(document.documentElement.lang, "th");
+  assert.equal(document.documentElement.dir, "ltr");
+  assert.equal(api.intlLocale, "th-TH");
+  assert.equal(api.t("Dashboard"), "แดชบอร์ด");
+  assert.equal(api.t("Language"), "ภาษา");
+  assert.equal(api.t("{count} tasks", { count: 3 }), "3 งาน");
+  assert.equal((await load({ languages: ["th-TH"] })).api.locale, "th");
+  assert.equal((await load({ saved: "en", languages: ["th-TH"] })).api.locale, "en");
+});
+
+test("Thai public notices and shared labels translate without losing their variables", async () => {
+  const { api } = await load({ saved: "th" });
+  for (const path of ["app/not-found.tsx", "app/(auth)/login/page.tsx", "components/ui/dialog.tsx"]) {
+    const source = readFileSync(new URL(`../src/${path}`, import.meta.url), "utf8");
+    const keys = literalTranslationKeys(path, source);
+    assert.ok(keys.length > 0, path);
+    for (const key of keys) assert.match(api.t(key), /[ก-๙]/u, key);
+  }
+  assert.equal(api.t("Page {page} / {total}", { page: 2, total: 9 }), "หน้า 2 จาก 9");
+  assert.equal(api.t("{h}h {m}m", { h: 2, m: 5 }), "2 ชม. 5 นาที");
+  assert.equal(api.t('Expand "{name}"', { name: "ทั่วไป" }), "ขยาย “ทั่วไป”");
+});
+
+test("UI labels omit middle-dot separators without modifying substituted text", async () => {
+  const messages = JSON.parse(readFileSync(new URL("../src/i18n/locales/th.json", import.meta.url), "utf8"));
+  for (const saved of ["th", "en"]) {
+    const { api } = await load({ saved });
+    for (const key of Object.keys(messages)) assert.doesNotMatch(api.t(key), / · /u, key);
+    assert.ok(api.t("Version · {version}", { version: "A · B" }).endsWith("A · B"));
+  }
+});
+
 test("saved German preference wins and sets the document and Intl locale", async () => {
   const { api, document } = await load({ saved: "de", languages: ["tr-TR"] });
   assert.equal(api.locale, "de");

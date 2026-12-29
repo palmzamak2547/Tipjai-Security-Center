@@ -85,9 +85,11 @@ function groupBy(items: SearchItem[]) {
 export function SearchDialog() {
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
+  const [isApple, setIsApple] = React.useState(false);
   const router = useRouter();
 
   React.useEffect(() => {
+    setIsApple(/Macintosh|iPhone|iPad|iPod/.test(navigator.userAgent));
     const down = (e: KeyboardEvent) => {
       if (!isSearchShortcut(e) || e.repeat) return;
       const target = e.target;
@@ -142,13 +144,14 @@ export function SearchDialog() {
     <>
       <Button
         onClick={() => handleOpenChange(true)}
+        aria-keyshortcuts={isApple ? "Meta+J" : "Control+J"}
         variant="link"
         className="px-0! font-normal text-muted-foreground hover:no-underline"
       >
         <Search data-icon="inline-start" />
         {t("Search")}
         <kbd className="inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-medium text-[10px]">
-          <span className="text-xs">⌘</span>J
+          <span className="text-xs">{isApple ? "⌘" : "Ctrl"}</span>J
         </kbd>
       </Button>
       <CommandDialog open={open} onOpenChange={handleOpenChange}>

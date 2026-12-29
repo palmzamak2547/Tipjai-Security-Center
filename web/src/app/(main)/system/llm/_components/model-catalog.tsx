@@ -67,7 +67,7 @@ export function ProfileWindowHint({ info, onUse }: { info: ReturnType<typeof pro
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground text-xs" aria-live="polite">
       <span>
-        {t("Context: {size}", { size: contextLabel(info.contextK) })} · {current}
+        {t("Context: {size}", { size: contextLabel(info.contextK) })} {current}
       </span>
       {info.maxOutput != null && (
         <span>{t("Output limit: {tokens}", { tokens: info.maxOutput.toLocaleString(intlLocale) })}</span>

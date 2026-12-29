@@ -346,7 +346,7 @@ function LLMProfileRow({
             </span>
             {activeDefault && (
               <span className="text-muted-foreground text-[11px]">
-                {activeDefault.format} · {activeDefault.model}
+                {activeDefault.format} {activeDefault.model}
               </span>
             )}
           </button>
@@ -365,7 +365,7 @@ function LLMProfileRow({
             >
               <span className="text-sm">{p.name}</span>
               <span className="text-muted-foreground text-[11px]">
-                {p.format} · {p.model}
+                {p.format} {p.model}
               </span>
             </button>
           ))}
@@ -1038,7 +1038,6 @@ const ConversationItem = React.memo(function ConversationItem({
               <>
                 <Bot className="size-3 shrink-0" />
                 <span className="min-w-0 truncate">{agent?.name ?? conv.agent_key}</span>
-                <span className="shrink-0">·</span>
               </>
             )}
             <span className="shrink-0">

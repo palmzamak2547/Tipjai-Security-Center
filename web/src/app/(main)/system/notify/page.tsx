@@ -537,7 +537,7 @@ export default function NotifyPage() {
             <SheetTitle>{editing ? editing.name : t("Add notification channel")}</SheetTitle>
             <SheetDescription>
               {KIND_LABEL[form.kind] ?? form.kind}
-              {" · "}
+              {" "}
               {defaultRate > 0 ? t("default rate limit {rate}/min", { rate: defaultRate }) : t("no rate limit")}
             </SheetDescription>
           </SheetHeader>

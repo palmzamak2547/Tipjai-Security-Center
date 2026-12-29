@@ -596,7 +596,7 @@ function MessageBlock({
         {showWorker && <span className={chip(group.worker)}>{group.worker}</span>}
         <span className={"min-w-0 flex-1 truncate " + tone}>
           {body}
-          {hasThinking && <span className="ms-1 text-[10px] text-muted-foreground">· {t("includes thinking")}</span>}
+          {hasThinking && <span className="ms-1 text-[10px] text-muted-foreground">{t("includes thinking")}</span>}
         </span>
       </button>
       {open && (

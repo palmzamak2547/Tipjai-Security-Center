@@ -135,10 +135,16 @@ These serve as the fallback; there is no separate default.css file. */
 
   body {
     @apply bg-background text-foreground;
-    font-family: var(--font-sans), system-ui, sans-serif;
+    font-family: var(--font-sans), var(--font-noto-sans-thai), system-ui, sans-serif;
   }
   html {
     @apply font-sans;
+  }
+
+  html:lang(th) {
+    --text-xs: 0.8125rem;
+    --text-xs--line-height: 1.5;
+    --text-sm--line-height: 1.5;
   }
 }
 
@@ -193,6 +199,16 @@ These serve as the fallback; there is no separate default.css file. */
   html[data-font="geist"] body {
     --font-sans: var(--font-geist);
   }
+  html:lang(th)[data-font="geist"] body,
+  html[data-font="notoSansThai"] body {
+    --font-sans: var(--font-noto-sans-thai), var(--font-geist);
+  }
+  html[data-font="notoSansThaiLooped"] body {
+    --font-sans: var(--font-noto-sans-thai-looped), var(--font-geist);
+  }
+  html[data-font="notoSerifThai"] body {
+    --font-sans: var(--font-noto-serif-thai), var(--font-noto-serif);
+  }
   html[data-font="raleway"] body {
     --font-sans: var(--font-raleway);
   }
@@ -233,6 +249,63 @@ These serve as the fallback; there is no separate default.css file. */
 
 html {
   overscroll-behavior: none;
+}
+
+.public-notice {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-sans), var(--font-noto-sans-thai), system-ui, sans-serif;
+}
+
+.terms-notice {
+  /* Keep the close button and reading area clear of notches in either orientation. */
+  --side-gap: max(0.625rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  --edge-gap: max(0.625rem, env(safe-area-inset-top), env(safe-area-inset-bottom));
+  max-width: min(42rem, 100% - 2 * var(--side-gap));
+  max-height: min(52rem, 100dvh - 2 * var(--edge-gap));
+  /* Resizing and rotating the viewport must not animate the reading area's height. */
+  transition-property: opacity, transform;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(min(8rem, 22dvh), 1fr) auto;
+}
+
+/* The footer action also closes the dialog. Size only the corner icon. */
+.terms-notice > [data-slot="dialog-close"] {
+  inset-block-start: 0.25rem;
+  inset-inline-end: 0.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.terms-notice [data-slot="dialog-title"] {
+  padding-inline-end: 2.5rem;
+  font-family: inherit;
+}
+
+.terms-reading {
+  font-size: 1rem;
+  line-height: 1.7;
+  scrollbar-gutter: stable;
+}
+
+.terms-reading:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+html:lang(th)[data-font="geist"] .terms-reading {
+  font-family: var(--font-noto-sans-thai-looped), var(--font-geist), system-ui, sans-serif;
+}
+
+@media (max-height: 30rem) {
+  .terms-notice [data-slot="dialog-header"],
+  .terms-notice [data-slot="dialog-footer"] {
+    padding-block: 0.5rem;
+  }
+
+  .terms-notice [data-slot="dialog-header"] > div {
+    display: none;
+  }
 }
 
 .disable-transitions * {
