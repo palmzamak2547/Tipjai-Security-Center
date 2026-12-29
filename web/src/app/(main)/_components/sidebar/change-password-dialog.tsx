@@ -60,11 +60,6 @@ export function ChangePasswordDialog({
       .finally(() => setSaving(false));
   }
 
-  // The username stays bold; it is placed through a placeholder so the sentence is translated whole.
-  const [descBefore, descAfter = ""] = t(
-    "The username is fixed as {username}. Enter the current password to verify; login tokens issued before the change stay valid until they expire.",
-  ).split("{username}");
-
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
@@ -72,9 +67,9 @@ export function ChangePasswordDialog({
           <DialogHeader>
             <DialogTitle>{t("Change password")}</DialogTitle>
             <DialogDescription>
-              {descBefore}
-              <b>ARTEX</b>
-              {descAfter}
+              {t(
+                "Enter your current password to confirm the change. Sign-in tokens issued before the change stay valid until they expire.",
+              )}
             </DialogDescription>
           </DialogHeader>
           <div className="flex flex-col gap-3 py-4">
